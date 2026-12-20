@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "mo3zclient",
+  "version": "${version}",
+  "name": "Mo3zClient",
+  "description": "Mo3zClient - a modular PvP and utility client for Fabric.",
+  "authors": ["Mo3z"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.mo3z.client.Mo3zClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

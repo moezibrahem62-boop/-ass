@@ -1,0 +1,33 @@
+name: Build Mo3zClient
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Make wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew build --no-daemon
+
+      - name: Upload the mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mo3zClient-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          
